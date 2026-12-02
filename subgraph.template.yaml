@@ -58,6 +58,10 @@ dataSources:
           file: ./abis/TokenConverter.json
         - name: ERC20andERC223
           file: ./abis/ERC20andERC223.json
+        - name: ERC20andERC223SymbolBytes
+          file: ./abis/ERC20andERC223SymbolBytes.json
+        - name: ERC20andERC223NameBytes
+          file: ./abis/ERC20andERC223NameBytes.json
       eventHandlers:
         - event: ERC20WrapperCreated(indexed address,indexed address)
           handler: handleERC20WrapperCreated
@@ -95,7 +99,5 @@ templates:
           handler: handleMint
         - event: Burn(indexed address,indexed int24,indexed int24,uint128,uint256,uint256)
           handler: handleBurn
-        - event: Flash(indexed address,indexed address,uint256,uint256,uint256,uint256)
-          handler: handleFlash
         - event: Collect(indexed address,address,indexed int24,indexed int24,uint128,uint128)
           handler: handleCollect

@@ -173,9 +173,20 @@ export function fetchTokenDecimalsOrDefault(
 }
 
 export function fetchTokenInConverter(addressERC20: Address): boolean {
-  let result = tokenConverterContract.try_getERC223WrapperFor(addressERC20)
-  if (!result.reverted) {
-    return result.value.toHexString() != '0x0000000000000000000000000000000000000000'
+  let resultERC223 = tokenConverterContract.try_getERC223WrapperFor(addressERC20)
+  if (!resultERC223.reverted && resultERC223.value.toHexString() != '0x0000000000000000000000000000000000000000') {
+    return true
+  }
+  let resultERC223Origin = tokenConverterContract.try_getERC223OriginFor(addressERC20)
+  if (
+    !resultERC223Origin.reverted &&
+    resultERC223Origin.value.toHexString() != '0x0000000000000000000000000000000000000000'
+  ) {
+    return true
+  }
+  let resultERC20 = tokenConverterContract.try_getERC20WrapperFor(addressERC20)
+  if (!resultERC20.reverted && resultERC20.value.toHexString() != '0x0000000000000000000000000000000000000000') {
+    return true
   }
   return false
 }
