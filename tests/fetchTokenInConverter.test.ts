@@ -26,9 +26,6 @@ describe('fetchTokenInConverter', () => {
     createMockedFunction(converter, 'getERC223OriginFor', 'getERC223OriginFor(address):(address)')
       .withArgs([ethereum.Value.fromAddress(d223Wrapper)])
       .returns([ethereum.Value.fromAddress(d223Origin)])
-    createMockedFunction(converter, 'getERC20WrapperFor', 'getERC20WrapperFor(address):(address)')
-      .withArgs([ethereum.Value.fromAddress(d223Wrapper)])
-      .returns([ethereum.Value.fromAddress(zero)])
 
     createMockedFunction(converter, 'getERC223WrapperFor', 'getERC223WrapperFor(address):(address)')
       .withArgs([ethereum.Value.fromAddress(erc20Origin)])
@@ -40,9 +37,10 @@ describe('fetchTokenInConverter', () => {
     createMockedFunction(converter, 'getERC223OriginFor', 'getERC223OriginFor(address):(address)')
       .withArgs([ethereum.Value.fromAddress(unconverted)])
       .returns([ethereum.Value.fromAddress(zero)])
+    // Anyone can create an ERC-20 wrapper for a plain ERC-20; that alone must not count.
     createMockedFunction(converter, 'getERC20WrapperFor', 'getERC20WrapperFor(address):(address)')
       .withArgs([ethereum.Value.fromAddress(unconverted)])
-      .returns([ethereum.Value.fromAddress(zero)])
+      .returns([ethereum.Value.fromAddress(d223Wrapper)])
 
     assert.booleanEquals(fetchTokenInConverter(d223Wrapper), true)
     assert.booleanEquals(fetchTokenInConverter(erc20Origin), true)

@@ -172,6 +172,8 @@ export function fetchTokenDecimalsOrDefault(
   return value as BigInt
 }
 
+// addressERC20 is an ERC-20 origin or the ERC-20 wrapper of an ERC-223 origin. getERC20WrapperFor is not
+// checked: anyone can create an ERC-20 wrapper for a plain ERC-20, which would mark it as convertible.
 export function fetchTokenInConverter(addressERC20: Address): boolean {
   let resultERC223 = tokenConverterContract.try_getERC223WrapperFor(addressERC20)
   if (!resultERC223.reverted && resultERC223.value.toHexString() != '0x0000000000000000000000000000000000000000') {
@@ -182,10 +184,6 @@ export function fetchTokenInConverter(addressERC20: Address): boolean {
     !resultERC223Origin.reverted &&
     resultERC223Origin.value.toHexString() != '0x0000000000000000000000000000000000000000'
   ) {
-    return true
-  }
-  let resultERC20 = tokenConverterContract.try_getERC20WrapperFor(addressERC20)
-  if (!resultERC20.reverted && resultERC20.value.toHexString() != '0x0000000000000000000000000000000000000000') {
     return true
   }
   return false
